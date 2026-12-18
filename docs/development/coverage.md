@@ -108,7 +108,9 @@ COMPLEMENT_BASE_IMAGE=complement-dendrite \
 COMPLEMENT_SHARE_ENV_PREFIX=COMPLEMENT_DENDRITE_ \
 COMPLEMENT_DENDRITE_COVER=1 \
 COMPLEMENT_POST_TEST_SCRIPT=$(pwd)/posttest.sh \
-  go test -tags dendrite_blacklist ./tests/... -count=1 -v -timeout=30m -failfast=false
+COMPLEMENT_HOMESERVER=dendrite \
+COMPLEMENT_KNOWN_FAILURES=PathToYourDendriteRepository/complement-known-failures.toml \
+  go test ./tests/... -count=1 -v -timeout=30m -failfast=false
 ```
 
 Once this is done, you can copy the resulting `covdatafiles` files to your Dendrite repository for the next step.
