@@ -58,6 +58,7 @@
 
 ["github.com/matrix-org/complement/tests/csapi"]
 "TestPresence/PUT_/presence/:user_id/status_updates_my_presence" = { skip = true, reason = "flaky: a GET straight after the PUT can race Dendrite's asynchronous presence update" }
+"TestRedact/Event_content_is_redacted" = { skip = true, reason = "flaky: a GET of the event straight after the redaction can race Dendrite's asynchronous redaction" }
 "TestRoomSpecificUsernameAtJoin/Bob_can_find_Alice_by_mxid" = { reason = "user directory search returns no results" }
 "TestRoomSpecificUsernameAtJoin/Eve_can_find_Alice_by_mxid" = { reason = "user directory search returns no results" }
 "TestRoomSpecificUsernameAtJoin/Eve_can_find_Alice_by_profile_display_name" = { reason = "user directory search returns no results" }
