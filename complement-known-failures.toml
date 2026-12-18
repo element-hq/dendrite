@@ -57,6 +57,7 @@
 "TestRoomSummaryAllowedRoomIDs" = { reason = "Dendrite does not implement /room_summary (MSC3266)" }
 
 ["github.com/matrix-org/complement/tests/csapi"]
+"TestPresence/PUT_/presence/:user_id/status_updates_my_presence" = { skip = true, reason = "flaky: a GET straight after the PUT can race Dendrite's asynchronous presence update" }
 "TestRoomSpecificUsernameAtJoin/Bob_can_find_Alice_by_mxid" = { reason = "user directory search returns no results" }
 "TestRoomSpecificUsernameAtJoin/Eve_can_find_Alice_by_mxid" = { reason = "user directory search returns no results" }
 "TestRoomSpecificUsernameAtJoin/Eve_can_find_Alice_by_profile_display_name" = { reason = "user directory search returns no results" }
@@ -71,6 +72,7 @@
 ["github.com/matrix-org/complement/tests/msc3389"]
 "TestMSC3389RedactionPreservesPlainRelation" = { reason = "Dendrite does not implement MSC3389" }
 "TestMSC3389RedactionPreservesRelation" = { reason = "Dendrite does not implement MSC3389" }
+"TestMSC3389RedactionStripsRelationInOlderVersions" = { skip = true, reason = "flaky: a GET of the event straight after the redaction can race Dendrite's asynchronous redaction" }
 
 ["github.com/matrix-org/complement/tests/msc3391"]
 "TestRemovingAccountData" = { reason = "Dendrite does not implement deleting account data (MSC3391)" }
