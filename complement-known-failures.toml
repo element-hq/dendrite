@@ -1,0 +1,197 @@
+["github.com/matrix-org/complement/tests"]
+"TestACLsForEDUs" = { reason = "Dendrite does not apply server ACLs to EDUs (MSC4163)" }
+"TestCannotSendKnockViaSendKnockInMSC3787Room" = { reason = "Dendrite does not implement knocking" }
+"TestCannotSendNonKnockViaSendKnock" = { reason = "Dendrite does not implement knocking" }
+"TestCorruptedAuthChain" = { reason = "Dendrite falls back to /event_auth instead of making the requests this test expects" }
+"TestDeviceListsUpdateOverFederationOnRoomJoin" = { reason = "Dendrite does not send a device list update to servers that newly share a room with the user" }
+"TestFederationRedactSendsWithoutEvent" = { reason = "Dendrite returns 400 when redacting an event it does not have" }
+"TestFederationRoomsInvite/Parallel/Inviter_user_can_rescind_invite_over_federation" = {}
+"TestFederationRoomsInvite/Parallel/Remote_invited_user_can_join_the_room_when_homeserver_is_already_participating_in_the_room" = {}
+"TestFederationThumbnail" = { reason = "/_matrix/federation/v1/media/thumbnail does not return an image" }
+"TestInboundFederationRejectsEventsWithRejectedAuthEvents" = { reason = "Dendrite requests /event_auth and /get_missing_events for an event whose auth event was rejected" }
+"TestJoinFederatedRoomFromApplicationServiceBridgeUser/join_remote_federated_room_as_application_service_user" = { reason = "Dendrite doesn't read AS registration files from Complement (https://github.com/matrix-org/complement/issues/514)" }
+"TestJoinFederatedRoomWithUnverifiableEvents//send_join_response_with_state_with_unverifiable_auth_events_shouldn't_block_room_join" = { reason = "join returns 500 (https://github.com/matrix-org/dendrite/issues/2800)" }
+"TestJumpToDateEndpoint/parallel/federation/can_paginate_backwards_after_getting_remote_event_from_timestamp_to_event_endpoint_(end)" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/federation/can_paginate_backwards_after_getting_remote_event_from_timestamp_to_event_endpoint_(start)" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/federation/looking_backwards,_should_be_able_to_find_event_that_was_sent_before_we_joined" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/federation/looking_forwards,_should_be_able_to_find_event_that_was_sent_before_we_joined" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/federation/when_looking_backwards_before_the_room_was_created,_should_be_able_to_find_event_that_was_imported" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/should_find_event_after_given_timestamp" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/should_find_event_before_given_timestamp" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/should_find_next_event_topologically_after_given_timestamp_when_all_message_timestamps_are_the_same" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/should_find_next_event_topologically_before_given_timestamp_when_all_message_timestamps_are_the_same" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/should_not_be_able_to_query_a_private_room_you_are_not_a_member_of" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestJumpToDateEndpoint/parallel/should_not_be_able_to_query_a_public_room_you_are_not_a_member_of" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
+"TestKnocking/A_user_can_knock_on_a_room_without_a_reason" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_can_knock_on_a_room_without_a_reason#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_cannot_knock_on_a_room_they_are_already_in" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_cannot_knock_on_a_room_they_are_already_in#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_cannot_knock_on_a_room_they_are_already_invited_to" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_cannot_knock_on_a_room_they_are_already_invited_to#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_in_the_room_can_reject_a_knock" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_in_the_room_can_reject_a_knock#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_that_has_already_knocked_is_allowed_to_knock_again_on_the_same_room" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_that_has_already_knocked_is_allowed_to_knock_again_on_the_same_room#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_that_has_knocked_on_a_local_room_can_rescind_their_knock_and_then_knock_again" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_that_is_banned_from_a_room_cannot_knock_on_it" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/A_user_that_is_banned_from_a_room_cannot_knock_on_it#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/Knocking_on_a_room_with_a_join_rule_other_than_'knock'_should_fail" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/Knocking_on_a_room_with_a_join_rule_other_than_'knock'_should_fail#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/Knocking_on_a_room_with_join_rule_'knock'_should_succeed" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/Knocking_on_a_room_with_join_rule_'knock'_should_succeed#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/Users_in_the_room_see_a_user's_membership_update_when_they_knock" = { reason = "Dendrite does not implement knocking" }
+"TestKnocking/Users_in_the_room_see_a_user's_membership_update_when_they_knock#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_can_knock_on_a_room_without_a_reason" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_can_knock_on_a_room_without_a_reason#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_cannot_knock_on_a_room_they_are_already_in" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_cannot_knock_on_a_room_they_are_already_in#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_cannot_knock_on_a_room_they_are_already_invited_to" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_cannot_knock_on_a_room_they_are_already_invited_to#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_in_the_room_can_reject_a_knock" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_in_the_room_can_reject_a_knock#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_that_has_already_knocked_is_allowed_to_knock_again_on_the_same_room" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_that_has_already_knocked_is_allowed_to_knock_again_on_the_same_room#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_that_has_knocked_on_a_local_room_can_rescind_their_knock_and_then_knock_again" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_that_is_banned_from_a_room_cannot_knock_on_it" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/A_user_that_is_banned_from_a_room_cannot_knock_on_it#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/Attempting_to_join_a_room_with_join_rule_'knock'_without_an_invite_should_fail" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/Knocking_on_a_room_with_a_join_rule_other_than_'knock'_should_fail" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/Knocking_on_a_room_with_a_join_rule_other_than_'knock'_should_fail#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/Knocking_on_a_room_with_join_rule_'knock'_should_succeed" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/Knocking_on_a_room_with_join_rule_'knock'_should_succeed#01" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/Users_in_the_room_see_a_user's_membership_update_when_they_knock" = { reason = "Dendrite does not implement knocking" }
+"TestKnockingInMSC3787Room/Users_in_the_room_see_a_user's_membership_update_when_they_knock#01" = { reason = "Dendrite does not implement knocking" }
+"TestMSC4297StateResolutionV2_1_includes_conflicted_subgraph" = { reason = "Dendrite does not implement state resolution v2.1 (MSC4297)" }
+"TestMSC4297StateResolutionV2_1_starts_from_empty_set" = { reason = "Dendrite does not implement state resolution v2.1 (MSC4297)" }
+"TestMSC4311FullEventsOnStrippedStateFederation/parallel/`invite_room_state`" = { reason = "Dendrite does not implement MSC4311" }
+"TestMSC4311FullEventsOnStrippedStateFederation/parallel/`knock_room_state`" = { reason = "Dendrite does not implement knocking" }
+"TestMSC4311RejectInvalidStrippedStateFederation/parallel/`m.room.create`_event_missing_from_`invite_room_state`" = { reason = "Dendrite does not implement MSC4311" }
+"TestMSC4311StrippedStateClientAPI/parallel/`invite_state`_on_`/sync`_(local_invite)" = { reason = "Dendrite does not implement MSC4311" }
+"TestMSC4311StrippedStateClientAPI/parallel/`invite_state`_on_`/sync`_(remote_invite)" = { reason = "Dendrite does not implement MSC4311" }
+"TestMSC4311StrippedStateClientAPI/parallel/`knock_state`_on_`/sync`_(local_knock)" = { reason = "Dendrite does not implement knocking" }
+"TestMSC4311StrippedStateClientAPI/parallel/`knock_state`_on_`/sync`_(remote_knock)" = { reason = "Dendrite does not implement knocking" }
+"TestNetworkPartitionOrdering" = { reason = "/messages returns 500 when trying to /backfill" }
+"TestRestrictedRoomsRemoteJoinLocalUser" = { reason = "https://github.com/matrix-org/dendrite/issues/2801" }
+"TestRestrictedRoomsRemoteJoinLocalUserInMSC3787Room" = { reason = "https://github.com/matrix-org/dendrite/issues/2801" }
+"TestRoomSummaryAllowedRoomIDs" = { reason = "Dendrite does not implement /room_summary (MSC3266)" }
+"TestSyncOmitsStateChangeOnFilteredEvents" = { reason = "state from a forked DAG is put in the timeline, not state" }
+
+["github.com/matrix-org/complement/tests/csapi"]
+"TestArchivedRoomsHistory/timeline_has_events/incremental_sync" = { reason = "https://github.com/matrix-org/dendrite/issues/1323" }
+"TestArchivedRoomsHistory/timeline_has_events/initial_sync" = { reason = "https://github.com/matrix-org/dendrite/issues/1323" }
+"TestArchivedRoomsHistory/timeline_is_empty/initial_sync" = { reason = "https://github.com/matrix-org/dendrite/issues/1323" }
+"TestAsyncUpload/Cannot_upload_to_a_media_ID_that_has_already_been_uploaded_to" = { reason = "Dendrite does not implement async uploads (MSC2246)" }
+"TestAsyncUpload/Create_media" = { reason = "Dendrite does not implement async uploads (MSC2246)" }
+"TestAsyncUpload/Download_media" = { reason = "Dendrite does not implement async uploads (MSC2246)" }
+"TestAsyncUpload/Download_media_over__matrix/client/v1/media/download" = { reason = "Dendrite does not implement async uploads (MSC2246)" }
+"TestAsyncUpload/Not_yet_uploaded" = { reason = "Dendrite does not implement async uploads (MSC2246)" }
+"TestAsyncUpload/Upload_media" = { reason = "Dendrite does not implement async uploads (MSC2246)" }
+"TestFilter" = { reason = "Dendrite accepts invalid filters (https://github.com/matrix-org/dendrite/issues/2067)" }
+"TestMembersLocal/Parallel/Existing_members_see_new_members'_presence_(in_initial_sync)" = { reason = "https://github.com/matrix-org/matrix-spec/issues/1374" }
+"TestMembershipOnEvents" = { reason = "Dendrite does not implement unsigned.membership (MSC4115)" }
+"TestMessagesOverFederation/Visible_shared_history_after_joining_new_room_(backfill)/`messagesRequestLimit`_is_greater_than_the_number_of_messages_backfilled_(in_Synapse,_100)" = { skip = true, reason = "flaky: Dendrite sometimes doesn't backfill after joining a room" }
+"TestMessagesOverFederation/Visible_shared_history_after_joining_new_room_(backfill)/`messagesRequestLimit`_is_lower_than_the_number_of_messages_backfilled_(assumed)" = { reason = "Dendrite doesn't backfill after joining a room" }
+"TestMessagesOverFederation/Visible_shared_history_after_re-joining_room_(backfill)/`messagesRequestLimit`_is_lower_than_the_number_of_messages_backfilled_(assumed)" = { reason = "Dendrite doesn't backfill properly after re-joining a room" }
+"TestPresence/PUT_/presence/:user_id/status_updates_my_presence" = { skip = true, reason = "flaky: a GET straight after the PUT can race Dendrite's asynchronous presence update" }
+"TestPushRuleRoomUpgrade" = { skip = true, reason = "flaky: the new push rules often do not come down /sync after the upgrade" }
+"TestRedact/Event_content_is_redacted" = { skip = true, reason = "flaky: a GET of the event straight after the redaction can race Dendrite's asynchronous redaction" }
+"TestRegistration/parallel/POST_/register_rejects_if_user_already_exists" = { reason = "Dendrite validates auth before input, so it returns 401 rather than 400" }
+"TestRegistration/parallel/Registration_without_a_session_fails" = { reason = "Dendrite does not require a session to complete UIA" }
+"TestRelationsPaginationSync" = { reason = "/relations returns 500 with a /sync token (https://github.com/matrix-org/dendrite/issues/2944)" }
+"TestRoomCreate/Parallel/POST_/createRoom_makes_a_room_with_a_topic_and_writes_rich_topic_representation" = { reason = "Dendrite does not implement rich topics (MSC3765)" }
+"TestRoomCreate/Parallel/POST_/createRoom_makes_a_room_with_a_topic_via_initial_state_overwritten_by_topic" = { reason = "Dendrite does not implement rich topics (MSC3765)" }
+"TestRoomSpecificUsernameAtJoin/Bob_can_find_Alice_by_mxid" = { reason = "user directory search returns no results" }
+"TestRoomSpecificUsernameAtJoin/Eve_can_find_Alice_by_mxid" = { reason = "user directory search returns no results" }
+"TestRoomSpecificUsernameAtJoin/Eve_can_find_Alice_by_profile_display_name" = { reason = "user directory search returns no results" }
+"TestRoomSpecificUsernameChange/Bob_can_find_Alice_by_mxid" = { reason = "user directory search returns no results" }
+"TestRoomSpecificUsernameChange/Eve_can_find_Alice_by_mxid" = { reason = "user directory search returns no results" }
+"TestRoomSpecificUsernameChange/Eve_can_find_Alice_by_profile_display_name" = { reason = "user directory search returns no results" }
+"TestSyncLeaveSection/Left_rooms_appear_in_the_leave_section_of_sync" = { reason = "https://github.com/matrix-org/dendrite/issues/1323" }
+"TestSyncTimelineGap/full" = { reason = "the timeline is not marked limited when there is a gap" }
+"TestSyncTimelineGap/incremental" = { reason = "the timeline is not marked limited when there is a gap" }
+"TestThreadReceiptsInSyncMSC4102" = { reason = "test setup fails: Dendrite rejects the postcontent push rule kind (MSC4306)" }
+"TestThreadedReceipts" = { reason = "test setup fails: Dendrite rejects the postcontent push rule kind (MSC4306)" }
+"TestThreadsEndpoint" = { reason = "Dendrite does not implement /threads" }
+"TestTxnIdWithRefreshToken" = { reason = "Dendrite does not implement refresh tokens" }
+"TestTxnIdempotencyScopedToDevice" = { reason = "transaction IDs are not scoped to the device" }
+"TestTxnInEvent" = { reason = "events are missing unsigned.transaction_id (https://github.com/matrix-org/dendrite/issues/3000)" }
+"TestTxnScopeOnLocalEcho" = { reason = "events are missing unsigned.transaction_id (https://github.com/matrix-org/dendrite/issues/3000)" }
+"TestUploadKey/Parallel/Rejects_invalid_device_keys" = { reason = "https://github.com/matrix-org/dendrite/issues/2804" }
+"TestUrlPreview" = { reason = "Dendrite does not implement URL previews (https://github.com/matrix-org/dendrite/issues/621)" }
+
+["github.com/matrix-org/complement/tests/msc2836"]
+"TestEventRelationships" = { reason = "/event_relationships fails with: no signing identity for server name \"\"" }
+"TestFederatedEventRelationships" = { reason = "/event_relationships fails with: no signing identity for server name \"\", then panics" }
+
+["github.com/matrix-org/complement/tests/msc3389"]
+"TestMSC3389RedactionPreservesPlainRelation" = { reason = "Dendrite does not implement MSC3389" }
+"TestMSC3389RedactionPreservesRelation" = { reason = "Dendrite does not implement MSC3389" }
+"TestMSC3389RedactionStripsRelationInOlderVersions" = { skip = true, reason = "flaky: a GET of the event straight after the redaction can race Dendrite's asynchronous redaction" }
+
+["github.com/matrix-org/complement/tests/msc3391"]
+"TestRemovingAccountData" = { reason = "Dendrite does not implement deleting account data (MSC3391)" }
+
+["github.com/matrix-org/complement/tests/msc3757"]
+"TestMSC3757OwnedState" = { reason = "Dendrite does not implement owned state (MSC3757)" }
+"TestWithoutOwnedState/parallel/room_creator_cannot_set_state_with_another_user_ID_as_state_key" = { skip = true, reason = "flaky: if a parallel subtest has already set the same state, Dendrite returns 200 because the content is unchanged, without checking auth" }
+
+["github.com/matrix-org/complement/tests/msc3874"]
+"TestFilterMessagesByRelType" = { reason = "Dendrite does not implement relation filters (MSC3874)" }
+
+["github.com/matrix-org/complement/tests/msc3890"]
+"TestDeletingDeviceRemovesDeviceLocalNotificationSettings" = {}
+
+["github.com/matrix-org/complement/tests/msc3902"]
+"TestPartialStateJoin" = { reason = "Dendrite does not implement faster joins (MSC3902)" }
+
+["github.com/matrix-org/complement/tests/msc3930"]
+"TestPollsLocalPushRules/Polls_push_rules_are_correctly_presented_to_the_client" = { reason = "Dendrite does not have the MSC3930 poll push rules" }
+
+["github.com/matrix-org/complement/tests/msc4140"]
+"TestDelayedEvents/cannot_schedule_a_delayed_event_without_a_positive_delay" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/cannot_schedule_a_delayed_event_without_a_positive_delay/missing_content" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/cannot_schedule_a_delayed_event_without_a_positive_delay/missing_delay_ms" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/cannot_schedule_a_delayed_event_without_a_positive_delay/negative_delay_ms" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/cannot_schedule_a_delayed_event_without_a_positive_delay/non-integer_delay_ms" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/cannot_schedule_a_delayed_event_without_a_positive_delay/string_delay_ms" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/cannot_schedule_a_delayed_event_without_a_positive_delay/zero_delay_ms" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/delayed_event_lookups_are_authenticated" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/delayed_events_are_empty_on_startup" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/delayed_message_events_are_sent_on_timeout" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/delayed_state_events_are_kept_on_server_restart" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/delayed_state_events_are_sent_on_timeout" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/delayed_state_events_can_be_cancelled" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/delayed_state_events_can_be_restarted" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+"TestDelayedEvents/delayed_state_events_can_be_sent_on_request" = { reason = "Dendrite does not implement delayed events (MSC4140)" }
+
+["github.com/matrix-org/complement/tests/msc4155"]
+"TestInviteFiltering/Can_allow_a_user_from_a_blocked_server" = { reason = "Dendrite does not implement invite filtering (MSC4155)" }
+"TestInviteFiltering/Can_block_a_single_user" = { reason = "Dendrite does not implement invite filtering (MSC4155)" }
+"TestInviteFiltering/Can_block_a_user_from_an_allowed_server" = { reason = "Dendrite does not implement invite filtering (MSC4155)" }
+"TestInviteFiltering/Can_block_a_whole_server" = { reason = "Dendrite does not implement invite filtering (MSC4155)" }
+"TestInviteFiltering/Can_glob_serveral_servers" = { reason = "Dendrite does not implement invite filtering (MSC4155)" }
+"TestInviteFiltering/Can_glob_serveral_users" = { reason = "Dendrite does not implement invite filtering (MSC4155)" }
+"TestInviteFiltering/Can_ignore_a_single_user" = { reason = "Dendrite does not implement invite filtering (MSC4155)" }
+"TestInviteFiltering/Can_ignore_a_whole_server" = { reason = "Dendrite does not implement invite filtering (MSC4155)" }
+
+["github.com/matrix-org/complement/tests/msc4222"]
+"TestSync" = { reason = "Dendrite does not implement state_after in /sync (MSC4222)" }
+
+["github.com/matrix-org/complement/tests/msc4242"]
+"TestMSC4242JoinLeaveRejoinPublicRoom" = { reason = "Dendrite does not implement MSC4242" }
+"TestMSC4242JoinPublicRoomWithRejectedStateDAGEvents" = { reason = "Dendrite does not implement MSC4242" }
+"TestMSC4242RejectionCascadesOnRejoin" = { reason = "Dendrite does not implement MSC4242" }
+"TestMSC4242RejoinMergesOldAndNewStateDAGBranches" = { reason = "Dendrite does not implement MSC4242" }
+
+["github.com/matrix-org/complement/tests/msc4306"]
+"TestMSC4308ThreadSubscriptionsSlidingSync" = { reason = "Dendrite does not implement sliding sync or thread subscriptions (MSC4306)" }
+"TestThreadSubscriptions/Can_create_automatic_subscription_to_a_thread" = { reason = "Dendrite does not implement thread subscriptions (MSC4306)" }
+"TestThreadSubscriptions/Can_subscribe_to_and_unsubscribe_from_a_thread" = { reason = "Dendrite does not implement thread subscriptions (MSC4306)" }
+"TestThreadSubscriptions/Cannot_use_thread_root_as_automatic_subscription_cause_event" = { reason = "Dendrite does not implement thread subscriptions (MSC4306)" }
+"TestThreadSubscriptions/Error_when_using_invalid_automatic_event_ID" = { reason = "Dendrite does not implement thread subscriptions (MSC4306)" }
+"TestThreadSubscriptions/Manual_subscriptions_overwrite_automatic_subscriptions" = { reason = "Dendrite does not implement thread subscriptions (MSC4306)" }
+"TestThreadSubscriptions/Server-side_automatic_subscription_ordering_conflict" = { reason = "Dendrite does not implement thread subscriptions (MSC4306)" }
+"TestThreadSubscriptions/Unsubscribe_succeeds_even_with_no_subscription" = { reason = "Dendrite does not implement thread subscriptions (MSC4306)" }
+
+["github.com/matrix-org/complement/tests/msc4429"]
+"TestMSC4429ProfileUpdates" = { reason = "Dendrite does not implement profile updates in /sync (MSC4429)" }
