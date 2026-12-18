@@ -201,9 +201,8 @@ jobs:
     if: ${{ !cancelled() }} # Run this even if prior jobs were skipped
     steps:
       - name: Check initial tests passed
-        uses: re-actors/alls-green@release/v1
-        with:
-          jobs: ${{ toJSON(needs) }}
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+        run: exit 1
 
   # run go test with different go versions
   integration:
@@ -471,9 +470,8 @@ jobs:
     if: ${{ !cancelled() }} # Run this even if prior jobs were skipped
     steps:
       - name: Check integration tests passed
-        uses: re-actors/alls-green@release/v1
-        with:
-          jobs: ${{ toJSON(needs) }}
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped') }}
+        run: exit 1
 
   update-docker-images:
     name: Update Docker images
