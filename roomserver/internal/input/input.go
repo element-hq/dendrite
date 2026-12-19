@@ -365,8 +365,13 @@ func (w *worker) _next() {
 	// it was a synchronous request.
 	var errString string
 	wasRejected := false
+	// A room's input queue is processed serially. Bound the time spent
+	// retrieving missing auth/prev events over federation so one slow or
+	// unreachable room cannot block all later events indefinitely.
+	processCtx, cancel := context.WithTimeout(w.r.ProcessContext.Context(), MaximumMissingProcessingTime)
+	defer cancel()
 	if err = w.r.processRoomEvent(
-		w.r.ProcessContext.Context(),
+		processCtx,
 		spec.ServerName(msg.Header.Get("virtual_host")),
 		&inputRoomEvent,
 	); err != nil {
