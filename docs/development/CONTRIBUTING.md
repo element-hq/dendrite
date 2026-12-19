@@ -178,7 +178,14 @@ according to the guide in
 so you can see whether something is being broken and whether there are newly
 passing tests.
 
-If these two steps report no problems, the code should be able to pass the CI
+The Complement tests which Dendrite does not pass yet are listed in
+`complement-known-failures.toml`. `./build/scripts/complement.sh` runs Complement with
+that file. Known failures are skipped, so any failure is a regression. If your change fixes
+a listed test, delete its line in the same pull request. See
+[KNOWN-FAILURES.md](https://github.com/matrix-org/complement/blob/main/KNOWN-FAILURES.md)
+in Complement for how the file works.
+
+If these steps report no problems, the code should be able to pass the CI
 tests.
 
 ## Picking things to do
