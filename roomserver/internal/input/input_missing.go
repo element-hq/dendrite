@@ -566,6 +566,9 @@ func (t *missingStateReq) getMissingEvents(ctx context.Context, e gomatrixserver
 
 	var missingResp *fclient.RespMissingEvents
 	for _, server := range t.servers {
+		if err := ctx.Err(); err != nil {
+			return nil, false, false, err
+		}
 		var m fclient.RespMissingEvents
 		if m, err = t.federation.LookupMissingEvents(ctx, t.virtualHost, server, e.RoomID().String(), fclient.MissingEvents{
 			Limit: 20,
@@ -719,6 +722,9 @@ func (t *missingStateReq) lookupMissingStateViaStateIDs(ctx context.Context, roo
 	count := 0
 	totalctx, totalcancel := context.WithTimeout(ctx, time.Minute*5)
 	for _, serverName := range t.servers {
+		if err = totalctx.Err(); err != nil {
+			break
+		}
 		reqctx, reqcancel := context.WithTimeout(totalctx, time.Second*20)
 		stateIDs, err = t.federation.LookupStateIDs(reqctx, t.virtualHost, serverName, roomID, eventID)
 		reqcancel()
@@ -838,6 +844,9 @@ func (t *missingStateReq) lookupMissingStateViaStateIDs(ctx context.Context, roo
 		worker := func(ch <-chan string) {
 			defer fetchgroup.Done()
 			for missingEventID := range ch {
+				if ctx.Err() != nil {
+					return
+				}
 				fetch(missingEventID)
 			}
 		}
@@ -849,6 +858,10 @@ func (t *missingStateReq) lookupMissingStateViaStateIDs(ctx context.Context, roo
 
 		// Wait for the workers to finish.
 		fetchgroup.Wait()
+
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
 	}
 
 	resp, err := t.createRespStateFromStateIDs(stateIDs)
@@ -911,6 +924,9 @@ func (t *missingStateReq) lookupEvent(ctx context.Context, roomVersion gomatrixs
 	var validationError error
 serverLoop:
 	for _, serverName := range t.servers {
+		if err := ctx.Err(); err != nil {
+			return nil, err
+		}
 		reqctx, cancel := context.WithTimeout(ctx, time.Second*30)
 		defer cancel()
 		txn, err := t.federation.GetEvent(reqctx, t.virtualHost, serverName, missingEventID)
