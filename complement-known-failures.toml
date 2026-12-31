@@ -11,6 +11,7 @@
 "TestInboundFederationRejectsEventsWithRejectedAuthEvents" = { reason = "Dendrite requests /event_auth and /get_missing_events for an event whose auth event was rejected" }
 "TestJoinFederatedRoomFromApplicationServiceBridgeUser/join_remote_federated_room_as_application_service_user" = { reason = "Dendrite doesn't read AS registration files from Complement (https://github.com/matrix-org/complement/issues/514)" }
 "TestJoinFederatedRoomWithUnverifiableEvents//send_join_response_with_state_with_unverifiable_auth_events_shouldn't_block_room_join" = { reason = "join returns 500 (https://github.com/matrix-org/dendrite/issues/2800)" }
+"TestJoinWithThirdPartySignedOverFederation" = { reason = "Dendrite ignores `third_party_signed` in `/join`" }
 "TestJumpToDateEndpoint/parallel/federation/can_paginate_backwards_after_getting_remote_event_from_timestamp_to_event_endpoint_(end)" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
 "TestJumpToDateEndpoint/parallel/federation/can_paginate_backwards_after_getting_remote_event_from_timestamp_to_event_endpoint_(start)" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
 "TestJumpToDateEndpoint/parallel/federation/looking_backwards,_should_be_able_to_find_event_that_was_sent_before_we_joined" = { reason = "Dendrite does not implement /timestamp_to_event (MSC3030)" }
